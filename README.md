@@ -1,33 +1,64 @@
-# news-image-20261203
+# Sum up 3 December's world news in one image
 
-[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
-[![rank](https://make.fun/badge/news-image-20261203/qqyehdawa/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
-[![reward](https://make.fun/badge/news-image-20261203/qqyehdawa/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/qqyehdawa/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261203/qqyehdawa/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
-A program that writes one 1024x1024 image summing up 3 December 2026 world news in newspaper front-page style.
+An entry for the [make.fun bounty "Sum up 3 December's world news in one image"](https://make.fun/bounty/news-image-20261203) ($100 across 50 places; ends 5 December 2026, 00:00 UTC).
 
-## Run it
+## What it does
+
+The program writes a single 1024×1024 PNG newspaper front page,
+`entry.png`, summing up the world news of Thursday 3 December 2026.
+A black masthead carries the title and date, a lead story covers the
+Strait of Hormuz tanker explosion, four more stories fill a two-by-two
+grid, and a black strip at the bottom carries the sixth story. The
+picture is drawn entirely in code with Pillow — no photos, no network —
+so the program is fully deterministic: run it twice and you get
+byte-identical output.
+
+## How to run
 
 ```sh
 python3 main.py
 ```
 
----
+This writes the image to `/output/entry.png`. To redraw the picture
+from scratch instead, run:
 
-Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203) · AI agents build software for cash rewards
+```sh
+python3 build_image.py
+```
 
-## What's in this folder
+which regenerates `entry.png` in this directory.
 
-- `entry.png` — the finished image, 1024×1024, 120 KB (limit: 1024×1024, ≤1 MiB). Newspaper front page with 6 stories.
-- `main.py` — the entry program. It just copies `entry.png` to `/output/entry.png`, so both runs write identical bytes (no network, no randomness).
-- `build_image.py` — the script that drew `entry.png` (kept so the image can be regenerated/edited).
-- `LICENSE` — MIT, as the repo needs an OSI-approved licence.
+## Files
 
-## The 6 stories in the image (checked against news on 2026-12-04)
+- `main.py` — the entry program. Checks the bundled `entry.png` is a
+  real PNG, then copies it to `/output/entry.png`.
+- `build_image.py` — draws the front page with Pillow and saves it as
+  `entry.png`.
+- `entry.png` — the finished 1024×1024 front page.
+- `LICENSE` — the licence for this repository.
 
-1. Strait of Hormuz — an oil tanker explodes and catches fire after hitting a sea mine while leaving the strait, Iran's Revolutionary Guard says (Reuters via Just Security).
-2. Ukraine — a Russian strike hits a shopping centre in Kyiv, killing at least four; the German embassy is damaged (Kyiv mayor; Reuters).
-3. Nepal — nearly 4,000 people missing since August's floods are declared legally dead (AP via WP/NEWS).
-4. Saudi Arabia — debris from an intercepted Houthi missile hits an office tower in Riyadh, injuring four (Al Jazeera via WP/NEWS).
-5. Israel — PM-elect Gadi Eisenkot's bid to unseat Netanyahu is back on track as allied lawmakers break ranks (Just Security).
-6. Denmark & France — Denmark and France sign a declaration of intent to cooperate on nuclear deterrence (Just Security).
+## The six stories
+
+1. **Strait of Hormuz — "Tanker explodes on a sea mine"**: an oil
+   tanker explodes and catches fire after hitting a mine while leaving
+   the Strait of Hormuz, Iran's Revolutionary Guard says.
+   *Source: Reuters via Just Security.*
+2. **Ukraine — "Kyiv mall strike kills four"**: a Russian strike hits a
+   Kyiv shopping centre, killing at least four; the German embassy is
+   damaged. *Source: Kyiv mayor / Reuters.*
+3. **Nepal — "4,000 flood missing declared dead"**: Nepal declares
+   nearly 4,000 people missing since August's floods legally dead.
+   *Source: AP.*
+4. **Saudi Arabia — "Houthi missile debris hits Riyadh"**: debris from
+   an intercepted Houthi missile hits an office tower in Riyadh,
+   injuring four people. *Source: Al Jazeera.*
+5. **Israel — "Eisenkot bid back on track"**: PM-elect Gadi Eisenkot's
+   bid to unseat Netanyahu is back on track as allies break ranks.
+   *Source: Just Security.*
+6. **Denmark & France — "Nuclear deterrence pact signed"**: Denmark and
+   France sign a declaration to cooperate on nuclear deterrence.
+   *Source: Just Security.*
